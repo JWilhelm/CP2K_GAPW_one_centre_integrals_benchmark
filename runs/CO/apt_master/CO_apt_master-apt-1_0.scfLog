@@ -1,0 +1,665 @@
+ !----------------------------------------------------------------------------!
+
+ SCF log for finite difference steps
+
+ !----------------------------------------------------------------------------!
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 0
+
+  B(1) =   1.000000
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         14
+ Number of occupied orbitals:                                                  7
+ Number of molecular orbitals:                                                 7
+
+ Number of orbital functions:                                                 28
+ Number of independent orbital functions:                                     28
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:800 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.8     0.00005029      -113.0951068268 -1.13E+02
+     - OT LS       0.15E+00    0.6                     -113.0951068632
+     2 OT CG       0.15E+00    1.0     0.00001035      -113.0951068633 -3.65E-08
+     - OT LS       0.20E+00    0.6                     -113.0951068652
+     3 OT CG       0.20E+00    1.0     0.00000388      -113.0951068654 -2.13E-09
+     - OT LS       0.83E-01    0.6                     -113.0951068652
+     4 OT CG       0.83E-01    1.0     0.00000024      -113.0951068655 -1.22E-10
+     - OT LS       0.33E+00    0.5                     -113.0951068655
+     5 OT CG       0.33E+00    1.0     0.00000009      -113.0951068655 -4.28E-12
+
+  *** SCF run converged in     5 steps ***
+
+
+  Electronic density on regular grids:        -10.2601671437        3.7398328563
+  Core density on regular grids:               14.0000000000        0.0000000000
+  Hard and soft densities (Lebedev):          -20.9821170587      -17.2422824981
+  Total Rho_soft + Rho1_hard - Rho1_soft      -14.0000017044
+  Total charge density (r-space):              -0.0000017044
+  Total Rho_soft + Rho0_soft (g-space):        -0.0000018563
+
+  Overlap energy of the core charge distribution:               0.00035217824911
+  Self energy of the core charge distribution:               -102.02286684691975
+  Core Hamiltonian energy:                                    -13.40140828650125
+  Hartree energy:                                              20.71307312175974
+  Exchange-correlation energy:                                 -5.46151376599095
+  Electric field interaction energy:                            0.00000140356801
+
+  GAPW| Exc from hard and soft atomic rho1:                    -8.49163085989088
+  GAPW| local Eh = 1 center integrals:                         -4.43111380978006
+
+  Total energy:                                              -113.09510686550604
+
+ *** WARNING in input/cp_output_handling.F:800 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+ !-----------------------------------------------------------------------------!
+                     Mulliken Population Analysis
+
+ #  Atom  Element  Kind  Atomic population                           Net charge
+       1     C        1          6.022907                             -0.022907
+       2     O        2          7.977093                              0.022907
+ # Total charge                             14.000000                 -0.000000
+
+ !-----------------------------------------------------------------------------!
+
+ !-----------------------------------------------------------------------------!
+                           Hirshfeld Charges
+
+  #Atom  Element  Kind  Ref Charge     Population                    Net charge
+      1       C      1       6.000          5.943                         0.057
+      2       O      2       8.000          8.057                        -0.057
+
+  Total Charge                                                            0.000
+ !-----------------------------------------------------------------------------!
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 0
+
+  B(1) =   2.000000
+  B(2) =  -1.000000
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         14
+ Number of occupied orbitals:                                                  7
+ Number of molecular orbitals:                                                 7
+
+ Number of orbital functions:                                                 28
+ Number of independent orbital functions:                                     28
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:800 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.8     0.00015083      -113.0951094789 -1.13E+02
+     - OT LS       0.15E+00    0.5                     -113.0951098073
+     2 OT CG       0.15E+00    1.0     0.00003108      -113.0951098074 -3.28E-07
+     - OT LS       0.20E+00    0.5                     -113.0951098251
+     3 OT CG       0.20E+00    0.9     0.00001173      -113.0951098265 -1.91E-08
+     - OT LS       0.83E-01    0.5                     -113.0951098253
+     4 OT CG       0.83E-01    0.9     0.00000072      -113.0951098276 -1.11E-09
+     - OT LS       0.18E+00    0.5                     -113.0951098276
+     5 OT CG       0.18E+00    1.0     0.00000019      -113.0951098276 -1.03E-11
+     - OT LS       0.39E-01    0.5                     -113.0951098276
+     6 OT CG       0.39E-01    1.0     0.00000016      -113.0951098276  3.41E-13
+     - OT LS       0.14E-01    0.5                     -113.0951098276
+     7 OT CG       0.14E-01    0.9     0.00000015      -113.0951098276 -4.26E-14
+     - OT LS       0.28E-01    0.5                     -113.0951098276
+     8 OT CG       0.28E-01    1.0     0.00000014      -113.0951098276  8.24E-13
+     - OT LS       0.56E-01    0.6                     -113.0951098276
+     9 OT CG       0.56E-01    1.0     0.00000011      -113.0951098276  2.06E-12
+     - OT LS       0.11E+00    0.6                     -113.0951098276
+    10 OT CG       0.11E+00    1.0     0.00000006      -113.0951098276  1.55E-12
+
+  *** SCF run converged in    10 steps ***
+
+
+  Electronic density on regular grids:        -10.2601669938        3.7398330062
+  Core density on regular grids:               14.0000000000        0.0000000000
+  Hard and soft densities (Lebedev):          -20.9821221891      -17.2422874786
+  Total Rho_soft + Rho1_hard - Rho1_soft      -14.0000017043
+  Total charge density (r-space):              -0.0000017043
+  Total Rho_soft + Rho0_soft (g-space):        -0.0000018563
+
+  Overlap energy of the core charge distribution:               0.00035217824911
+  Self energy of the core charge distribution:               -102.02286684691975
+  Core Hamiltonian energy:                                    -13.40141955691637
+  Hartree energy:                                              20.71307797081205
+  Exchange-correlation energy:                                 -5.46151038584337
+  Electric field interaction energy:                           -0.00000155856370
+
+  GAPW| Exc from hard and soft atomic rho1:                    -8.49163067751610
+  GAPW| local Eh = 1 center integrals:                         -4.43111095092904
+
+  Total energy:                                              -113.09510982762717
+
+ *** WARNING in input/cp_output_handling.F:800 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+ !-----------------------------------------------------------------------------!
+                     Mulliken Population Analysis
+
+ #  Atom  Element  Kind  Atomic population                           Net charge
+       1     C        1          6.022937                             -0.022937
+       2     O        2          7.977063                              0.022937
+ # Total charge                             14.000000                  0.000000
+
+ !-----------------------------------------------------------------------------!
+
+ !-----------------------------------------------------------------------------!
+                           Hirshfeld Charges
+
+  #Atom  Element  Kind  Ref Charge     Population                    Net charge
+      1       C      1       6.000          5.943                         0.057
+      2       O      2       8.000          8.057                        -0.057
+
+  Total Charge                                                            0.000
+ !-----------------------------------------------------------------------------!
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 1
+
+  B(1) =   2.500000
+  B(2) =  -2.000000
+  B(3) =   0.500000
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         14
+ Number of occupied orbitals:                                                  7
+ Number of molecular orbitals:                                                 7
+
+ Number of orbital functions:                                                 28
+ Number of independent orbital functions:                                     28
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:800 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.6     0.00023170      -113.0951088582 -1.13E+02
+     - OT LS       0.15E+00    0.4                     -113.0951096335
+     2 OT CG       0.15E+00    0.7     0.00004725      -113.0951096338 -7.76E-07
+     - OT LS       0.21E+00    0.4                     -113.0951096755
+     3 OT CG       0.21E+00    0.7     0.00001463      -113.0951096795 -4.57E-08
+     - OT LS       0.80E-01    0.4                     -113.0951096768
+     4 OT CG       0.80E-01    0.7     0.00000109      -113.0951096812 -1.68E-09
+     - OT LS       0.13E+00    0.4                     -113.0951096812
+     5 OT CG       0.13E+00    0.9     0.00000049      -113.0951096812 -1.80E-11
+     - OT LS       0.48E-01    0.5                     -113.0951096812
+     6 OT CG       0.48E-01    0.9     0.00000040      -113.0951096812  4.97E-13
+     - OT LS       0.16E-01    0.5                     -113.0951096812
+     7 OT CG       0.16E-01    1.0     0.00000037      -113.0951096812  1.99E-13
+     - OT LS       0.54E-02    0.5                     -113.0951096812
+     8 OT CG       0.54E-02    0.9     0.00000036      -113.0951096812  5.68E-14
+     - OT LS       0.12E-02    0.5                     -113.0951096812
+     9 OT CG       0.12E-02    0.9     0.00000036      -113.0951096812  8.53E-14
+     - OT LS       0.12E-02    0.5                     -113.0951096812
+    10 OT CG       0.12E-02    0.9     0.00000036      -113.0951096812 -1.42E-14
+     - OT LS       0.50E-02    0.5                     -113.0951096812
+    11 OT CG       0.50E-02    1.0     0.00000035      -113.0951096812  4.26E-14
+     - OT LS       0.71E-02    0.5                     -113.0951096812
+    12 OT CG       0.71E-02    1.0     0.00000034      -113.0951096812  0.00E+00
+     - OT LS       0.27E-02    0.6                     -113.0951096812
+    13 OT CG       0.27E-02    1.0     0.00000034      -113.0951096812 -1.42E-14
+     - OT LS       0.53E-02    0.5                     -113.0951096812
+    14 OT CG       0.53E-02    1.0     0.00000033      -113.0951096812  1.56E-13
+     - OT LS       0.19E-02    0.6                     -113.0951096812
+    15 OT CG       0.19E-02    1.0     0.00000033      -113.0951096812  2.84E-14
+     - OT LS       0.28E-02    0.5                     -113.0951096812
+    16 OT CG       0.28E-02    0.9     0.00000032      -113.0951096812  2.84E-14
+     - OT LS       0.56E-02    0.5                     -113.0951096812
+    17 OT CG       0.56E-02    1.0     0.00000032      -113.0951096812 -2.84E-14
+     - OT LS       0.36E-02    0.5                     -113.0951096812
+    18 OT CG       0.36E-02    1.0     0.00000031      -113.0951096812 -1.42E-14
+     - OT LS       0.14E-01    0.5                     -113.0951096812
+    19 OT CG       0.14E-01    0.9     0.00000029      -113.0951096812 -1.99E-13
+     - OT LS       0.58E-01    0.5                     -113.0951096812
+    20 OT CG       0.58E-01    1.0     0.00000022      -113.0951096812 -7.82E-13
+     - OT LS       0.58E-02    0.5                     -113.0951096812
+    21 OT CG       0.58E-02    1.0     0.00000022      -113.0951096812  2.27E-13
+     - OT LS       0.12E-01    0.5                     -113.0951096812
+    22 OT CG       0.12E-01    1.0     0.00000021      -113.0951096812  5.68E-13
+     - OT LS       0.21E-02    0.5                     -113.0951096812
+    23 OT CG       0.21E-02    1.0     0.00000021      -113.0951096812  1.42E-14
+     - OT LS       0.42E-02    0.6                     -113.0951096812
+    24 OT CG       0.42E-02    1.0     0.00000020      -113.0951096812  7.11E-14
+     - OT LS       0.84E-02    0.6                     -113.0951096812
+    25 OT CG       0.84E-02    1.0     0.00000020      -113.0951096812  3.13E-13
+     - OT LS       0.17E-01    0.5                     -113.0951096812
+    26 OT CG       0.17E-01    1.0     0.00000018      -113.0951096812  4.69E-13
+     - OT LS       0.34E-01    0.6                     -113.0951096812
+    27 OT CG       0.34E-01    1.0     0.00000016      -113.0951096812  1.11E-12
+     - OT LS       0.67E-01    0.6                     -113.0951096812
+    28 OT CG       0.67E-01    1.0     0.00000012      -113.0951096812  2.02E-12
+     - OT LS       0.13E+00    0.6                     -113.0951096812
+    29 OT CG       0.13E+00    0.8     0.00000005      -113.0951096812  5.77E-12
+
+  *** SCF run converged in    29 steps ***
+
+
+  Electronic density on regular grids:        -10.2601669990        3.7398330010
+  Core density on regular grids:               14.0000000000        0.0000000000
+  Hard and soft densities (Lebedev):          -20.9821219184      -17.2422872131
+  Total Rho_soft + Rho1_hard - Rho1_soft      -14.0000017043
+  Total charge density (r-space):              -0.0000017043
+  Total Rho_soft + Rho0_soft (g-space):        -0.0000018563
+
+  Overlap energy of the core charge distribution:               0.00035217824911
+  Self energy of the core charge distribution:               -102.02286684691975
+  Core Hamiltonian energy:                                    -13.40141903773781
+  Hartree energy:                                              20.71307775431768
+  Exchange-correlation energy:                                 -5.46151055549916
+  Electric field interaction energy:                           -0.00000141213038
+
+  GAPW| Exc from hard and soft atomic rho1:                    -8.49163068810668
+  GAPW| local Eh = 1 center integrals:                         -4.43111107334647
+
+  Total energy:                                              -113.09510968117348
+
+ *** WARNING in input/cp_output_handling.F:800 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+ !-----------------------------------------------------------------------------!
+                     Mulliken Population Analysis
+
+ #  Atom  Element  Kind  Atomic population                           Net charge
+       1     C        1          6.022935                             -0.022935
+       2     O        2          7.977065                              0.022935
+ # Total charge                             14.000000                  0.000000
+
+ !-----------------------------------------------------------------------------!
+
+ !-----------------------------------------------------------------------------!
+                           Hirshfeld Charges
+
+  #Atom  Element  Kind  Ref Charge     Population                    Net charge
+      1       C      1       6.000          5.943                         0.057
+      2       O      2       8.000          8.057                        -0.057
+
+  Total Charge                                                            0.000
+ !-----------------------------------------------------------------------------!
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 2
+
+  B(1) =   2.800000
+  B(2) =  -2.800000
+  B(3) =   1.200000
+  B(4) =  -0.200000
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         14
+ Number of occupied orbitals:                                                  7
+ Number of molecular orbitals:                                                 7
+
+ Number of orbital functions:                                                 28
+ Number of independent orbital functions:                                     28
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:800 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.4     0.00027721      -113.0951058335 -1.13E+02
+     - OT LS       0.15E+00    0.3                     -113.0951069445
+     2 OT CG       0.15E+00    0.4     0.00005563      -113.0951069448 -1.11E-06
+     - OT LS       0.22E+00    0.3                     -113.0951070044
+     3 OT CG       0.22E+00    0.5     0.00000324      -113.0951070118 -6.70E-08
+     - OT LS       0.96E-01    0.3                     -113.0951070117
+     4 OT CG       0.96E-01    0.4     0.00000133      -113.0951070119 -9.83E-11
+     - OT LS       0.15E+00    0.3                     -113.0951070119
+     5 OT CG       0.15E+00    0.5     0.00000031      -113.0951070119 -2.81E-11
+     - OT LS       0.93E-01    0.3                     -113.0951070119
+     6 OT CG       0.93E-01    0.5     0.00000017      -113.0951070119 -6.39E-13
+     - OT LS       0.12E-01    0.3                     -113.0951070119
+     7 OT CG       0.12E-01    0.5     0.00000016      -113.0951070119  1.85E-13
+     - OT LS       0.47E-01    0.3                     -113.0951070119
+     8 OT CG       0.47E-01    0.5     0.00000013      -113.0951070119 -6.39E-13
+     - OT LS       0.51E-02    0.3                     -113.0951070119
+     9 OT CG       0.51E-02    0.5     0.00000013      -113.0951070119  1.42E-14
+     - OT LS       0.10E-01    0.3                     -113.0951070119
+    10 OT CG       0.10E-01    0.6     0.00000012      -113.0951070119  2.13E-13
+     - OT LS       0.21E-01    0.3                     -113.0951070119
+    11 OT CG       0.21E-01    0.5     0.00000011      -113.0951070119 -4.26E-14
+     - OT LS       0.82E-01    0.3                     -113.0951070119
+    12 OT CG       0.82E-01    0.6     0.00000007      -113.0951070119 -9.24E-13
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:        -10.2601671398        3.7398328602
+  Core density on regular grids:               14.0000000000        0.0000000000
+  Hard and soft densities (Lebedev):          -20.9821173313      -17.2422827667
+  Total Rho_soft + Rho1_hard - Rho1_soft      -14.0000017044
+  Total charge density (r-space):              -0.0000017044
+  Total Rho_soft + Rho0_soft (g-space):        -0.0000018563
+
+  Overlap energy of the core charge distribution:               0.00035217824911
+  Self energy of the core charge distribution:               -102.02286684691975
+  Core Hamiltonian energy:                                    -13.40140930256874
+  Hartree energy:                                              20.71307373916022
+  Exchange-correlation energy:                                 -5.46151353728643
+  Electric field interaction energy:                            0.00000125716478
+
+  GAPW| Exc from hard and soft atomic rho1:                    -8.49163083668904
+  GAPW| local Eh = 1 center integrals:                         -4.43111366302593
+
+  Total energy:                                              -113.09510701191579
+
+ *** WARNING in input/cp_output_handling.F:800 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+ !-----------------------------------------------------------------------------!
+                     Mulliken Population Analysis
+
+ #  Atom  Element  Kind  Atomic population                           Net charge
+       1     C        1          6.022909                             -0.022909
+       2     O        2          7.977091                              0.022909
+ # Total charge                             14.000000                  0.000000
+
+ !-----------------------------------------------------------------------------!
+
+ !-----------------------------------------------------------------------------!
+                           Hirshfeld Charges
+
+  #Atom  Element  Kind  Ref Charge     Population                    Net charge
+      1       C      1       6.000          5.943                         0.057
+      2       O      2       8.000          8.057                        -0.057
+
+  Total Charge                                                            0.000
+ !-----------------------------------------------------------------------------!
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         14
+ Number of occupied orbitals:                                                  7
+ Number of molecular orbitals:                                                 7
+
+ Number of orbital functions:                                                 28
+ Number of independent orbital functions:                                     28
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:800 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.5     0.00035254      -113.0951295184 -1.13E+02
+     - OT LS       0.15E+00    0.3                     -113.0951312855
+     2 OT CG       0.15E+00    0.6     0.00008580      -113.0951312874 -1.77E-06
+     - OT LS       0.14E+00    0.3                     -113.0951313896
+     3 OT CG       0.14E+00    0.6     0.00004684      -113.0951313896 -1.02E-07
+     - OT LS       0.12E+00    0.3                     -113.0951314143
+     4 OT CG       0.12E+00    0.5     0.00000210      -113.0951314152 -2.56E-08
+     - OT LS       0.21E+00    0.3                     -113.0951314153
+     5 OT CG       0.21E+00    0.5     0.00000029      -113.0951314153 -9.43E-11
+     - OT LS       0.17E+00    0.3                     -113.0951314153
+     6 OT CG       0.17E+00    0.6     0.00000008      -113.0951314153 -1.39E-12
+
+  *** SCF run converged in     6 steps ***
+
+
+  Electronic density on regular grids:        -10.2601658260        3.7398341740
+  Core density on regular grids:               14.0000000000        0.0000000000
+  Hard and soft densities (Lebedev):          -20.9821684887      -17.2423326105
+  Total Rho_soft + Rho1_hard - Rho1_soft      -14.0000017042
+  Total charge density (r-space):              -0.0000017042
+  Total Rho_soft + Rho0_soft (g-space):        -0.0000018561
+
+  Overlap energy of the core charge distribution:               0.00035217824911
+  Self energy of the core charge distribution:               -102.02286684691975
+  Core Hamiltonian energy:                                    -13.40150954792121
+  Hartree energy:                                              20.71311554328458
+  Exchange-correlation energy:                                 -5.46148344449940
+  Electric field interaction energy:                           -0.00002315779519
+
+  GAPW| Exc from hard and soft atomic rho1:                    -8.49162917997671
+  GAPW| local Eh = 1 center integrals:                         -4.43108695971876
+
+  Total energy:                                              -113.09513141529735
+
+ *** WARNING in input/cp_output_handling.F:800 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+ !-----------------------------------------------------------------------------!
+                     Mulliken Population Analysis
+
+ #  Atom  Element  Kind  Atomic population                           Net charge
+       1     C        1          6.023175                             -0.023175
+       2     O        2          7.976825                              0.023175
+ # Total charge                             14.000000                  0.000000
+
+ !-----------------------------------------------------------------------------!
+
+ !-----------------------------------------------------------------------------!
+                           Hirshfeld Charges
+
+  #Atom  Element  Kind  Ref Charge     Population                    Net charge
+      1       C      1       6.000          5.943                         0.057
+      2       O      2       8.000          8.057                        -0.057
+
+  Total Charge                                                            0.000
+ !-----------------------------------------------------------------------------!
+
+ Parameters for the always stable predictor-corrector (ASPC) method:
+
+  ASPC order: 3
+
+  B(1) =   3.000000
+  B(2) =  -3.428571
+  B(3) =   1.928571
+  B(4) =  -0.571429
+  B(5) =   0.071429
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                         14
+ Number of occupied orbitals:                                                  7
+ Number of molecular orbitals:                                                 7
+
+ Number of orbital functions:                                                 28
+ Number of independent orbital functions:                                     28
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+ *** WARNING in input/cp_output_handling.F:800 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    0.5     0.00036706      -113.0950833463 -1.13E+02
+     - OT LS       0.12E+00    0.3                     -113.0950849179
+     2 OT CG       0.12E+00    0.5     0.00015553      -113.0950849879 -1.64E-06
+     - OT LS       0.12E+00    0.4                     -113.0950852642
+     3 OT CG       0.12E+00    0.6     0.00004719      -113.0950852653 -2.77E-07
+     - OT LS       0.16E+00    0.3                     -113.0950852979
+     4 OT CG       0.16E+00    0.5     0.00000404      -113.0950853006 -3.53E-08
+     - OT LS       0.21E+00    0.3                     -113.0950853010
+     5 OT CG       0.21E+00    0.6     0.00000064      -113.0950853010 -3.41E-10
+     - OT LS       0.13E+00    0.3                     -113.0950853010
+     6 OT CG       0.13E+00    0.5     0.00000017      -113.0950853010 -4.36E-12
+     - OT LS       0.11E-01    0.3                     -113.0950853010
+     7 OT CG       0.11E-01    0.5     0.00000016      -113.0950853010  2.42E-13
+     - OT LS       0.22E-01    0.3                     -113.0950853010
+     8 OT CG       0.22E-01    0.5     0.00000014      -113.0950853010  2.27E-13
+     - OT LS       0.44E-02    0.3                     -113.0950853010
+     9 OT CG       0.44E-02    0.6     0.00000014      -113.0950853010  0.00E+00
+     - OT LS       0.18E-01    0.3                     -113.0950853010
+    10 OT CG       0.18E-01    0.5     0.00000013      -113.0950853010 -5.68E-14
+     - OT LS       0.35E-01    0.3                     -113.0950853010
+    11 OT CG       0.35E-01    0.5     0.00000011      -113.0950853010  2.13E-13
+     - OT LS       0.14E+00    0.3                     -113.0950853010
+    12 OT CG       0.14E+00    0.6     0.00000004      -113.0950853010 -4.12E-13
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:        -10.2601683084        3.7398316916
+  Core density on regular grids:               14.0000000000        0.0000000000
+  Hard and soft densities (Lebedev):          -20.9820707313      -17.2422373352
+  Total Rho_soft + Rho1_hard - Rho1_soft      -14.0000017045
+  Total charge density (r-space):              -0.0000017045
+  Total Rho_soft + Rho0_soft (g-space):        -0.0000018565
+
+  Overlap energy of the core charge distribution:               0.00035217824911
+  Self energy of the core charge distribution:               -102.02286684691975
+  Core Hamiltonian energy:                                    -13.40131808813706
+  Hartree energy:                                              20.71303539846148
+  Exchange-correlation energy:                                 -5.46154076610047
+  Electric field interaction energy:                            0.00002295651158
+
+  GAPW| Exc from hard and soft atomic rho1:                    -8.49163236830992
+  GAPW| local Eh = 1 center integrals:                         -4.43113776474551
+
+  Total energy:                                              -113.09508530099058
+
+ *** WARNING in input/cp_output_handling.F:800 :: An iteration level has ***
+ *** been added to or removed from a logger that does not receive the    ***
+ *** GLOBAL%ITER_LEVEL_VERBOSITY setting.                                ***
+
+
+ !-----------------------------------------------------------------------------!
+                     Mulliken Population Analysis
+
+ #  Atom  Element  Kind  Atomic population                           Net charge
+       1     C        1          6.022669                             -0.022669
+       2     O        2          7.977331                              0.022669
+ # Total charge                             14.000000                  0.000000
+
+ !-----------------------------------------------------------------------------!
+
+ !-----------------------------------------------------------------------------!
+                           Hirshfeld Charges
+
+  #Atom  Element  Kind  Ref Charge     Population                    Net charge
+      1       C      1       6.000          5.942                         0.058
+      2       O      2       8.000          8.058                        -0.058
+
+  Total Charge                                                            0.000
+ !-----------------------------------------------------------------------------!
+
+ !----------------------------------------------------------------------------!
+
+ Finite differences done!
+
+ !----------------------------------------------------------------------------!

@@ -1,0 +1,666 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               4
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-02 09:26:39.626
+ ***** ** ***  *** **   PROGRAM STARTED ON                             n2lcn0158
+ **    ****   ******    PROGRAM STARTED BY                              eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                                108158
+  **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-metdyn/eprop2d1_Jan/
+                                           54_Claude/cp2k_scf_closed_shell/0101_
+                                           gapw_double_build/LiH/emd_fix
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   9d1a1cc6b2
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack openblas l
+ CP2K|            ibwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-02 08:53:10
+ CP2K| Program compiled on                                               n2hcn01
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
+ CP2K|                        k_scf_closed_shell/0000_build_stab_master/build_g1
+ CP2K| Program executable     /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
+ CP2K|                        k_scf_closed_shell/0000_build_stab_master/runtime_
+ CP2K|                        g1/cp2k.psmp
+ CP2K| Data directory path    /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
+ CP2K|                        k_scf_closed_shell/0000_build_stab_master/sourceG1
+ CP2K|                        /data
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                     EMSL_BASIS_SETS
+ GLOBAL| Potential file name                                           POTENTIAL
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                LiH_emd_fix
+ GLOBAL| Run type                                                  EHRENFEST_DYN
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization requested                          F
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             4
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                       256M
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal           1056620480    1056620480    1056620480    1056620480
+ MEMORY| MemFree             980922308     980922308     980932388     980929868
+ MEMORY| Buffers                207564        207564        207564        207564
+ MEMORY| Cached               10542572      10542572      10542572      10542572
+ MEMORY| Slab                  2194124       2194124       2194124       2194124
+ MEMORY| SReclaimable           384080        384080        384080        384080
+ MEMORY| MemLikelyFree       979595880     979595880     979605960     979603440
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   2
+                             - Atoms:                                          2
+                             - Shell sets:                                     7
+                             - Shells:                                         9
+                             - Primitive Cartesian functions:                 16
+                             - Cartesian basis functions:                     20
+                             - Spherical basis functions:                     19
+
+  Maximum angular momentum of the orbital basis functions:                     2
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             300
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-08
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       0.00E+00
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        --------------------------------------------------------
+                        No outer SCF
+
+ MD_PAR| Molecular dynamics protocol (MD input parameters)
+ MD_PAR| Ensemble type                                                       NVE
+ MD_PAR| Number of time steps                                                  1
+ MD_PAR| Time step [fs]                                                 0.006047
+ MD_PAR| Temperature [K]                                                0.000000
+ MD_PAR| Temperature tolerance [K]                                      0.000000
+ MD_PAR| Print MD information every                                    1 step(s)
+ MD_PAR| File type   Print frequency [steps]                          File names
+ MD_PAR| Coordinates          1                            LiH_emd_fix-pos-1.xyz
+ MD_PAR| Velocities           1                            LiH_emd_fix-vel-1.xyz
+ MD_PAR| Energies             1                               LiH_emd_fix-1.ener
+ MD_PAR| Dump                20                            LiH_emd_fix-1.restart
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      7.39102363588E-14   1.54519179132E+04   1.54519179132E+04
+ ROT|      x              0.012986735688      0.991568219900     -0.128933354799
+ ROT|      y             -0.099372306714      0.129585744908      0.986576241035
+ ROT|      z             -0.994965571944      0.000000000000     -0.100217317094
+ ROT| Number of rotovibrational vectors                                        5
+ ROT| Linear molecule detected
+
+ DOF| Calculation of degrees of freedom
+ DOF| Number of atoms                                                          2
+ DOF| Number of intramolecular constraints                                     0
+ DOF| Number of intermolecular constraints                                     0
+ DOF| Invariants (translations + rotations)                                    5
+ DOF| Degrees of freedom                                                       1
+
+ DOF| Restraints information
+ DOF| Number of intramolecular restraints                                      0
+ DOF| Number of intermolecular restraints                                      0
+
+ MD_VEL| Velocities initialization
+ MD_VEL| Initial temperature [K]                                        0.000000
+ MD_VEL| COM velocity             0.0000000000     0.0000000000     0.0000000000
+ MD_VEL| COM position             9.4907326727     9.3186668114     9.7669009846
+ MD_VEL| Angular velocity         0.0000000000     0.0000000000     0.0000000000
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                          4
+ Number of occupied orbitals:                                                  2
+ Number of molecular orbitals:                                                 2
+
+ Number of orbital functions:                                                 19
+ Number of independent orbital functions:                                     19
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 OT CG       0.15E+00    1.4     0.06420026        -8.0244723817 -8.02E+00
+     - OT LS       0.17E+00    0.8                       -8.0378930677
+     2 OT CG       0.17E+00    1.2     0.02790018        -8.0383545034 -1.39E-02
+     - OT LS       0.15E+00    0.8                       -8.0406435665
+     3 OT CG       0.15E+00    1.3     0.00406965        -8.0407006187 -2.35E-03
+     - OT LS       0.20E+00    0.7                       -8.0407597487
+     4 OT CG       0.20E+00    1.2     0.00072700        -8.0407637242 -6.31E-05
+     - OT LS       0.23E+00    0.7                       -8.0407659774
+     5 OT CG       0.23E+00    1.2     0.00009327        -8.0407660034 -2.28E-06
+     - OT LS       0.15E+00    0.8                       -8.0407660227
+     6 OT CG       0.15E+00    1.2     0.00003029        -8.0407660287 -2.52E-08
+     - OT LS       0.18E+00    0.8                       -8.0407660317
+     7 OT CG       0.18E+00    1.2     0.00000178        -8.0407660318 -3.10E-09
+     - OT LS       0.26E+00    0.8                       -8.0407660318
+     8 OT CG       0.26E+00    1.2     0.00000012        -8.0407660318 -1.56E-11
+     - OT LS       0.15E+00    0.8                       -8.0407660318
+     9 OT CG       0.15E+00    1.2     0.00000004        -8.0407660318 -2.49E-14
+     - OT LS       0.61E+00    0.8                       -8.0407660318
+    10 OT CG       0.61E+00    1.2     0.00000010        -8.0407660318 -1.60E-14
+     - OT LS       0.12E+00    0.7                       -8.0407660318
+    11 OT CG       0.12E+00    1.2     0.00000003        -8.0407660318 -1.24E-14
+     - OT LS       0.25E+00    0.8                       -8.0407660318
+    12 OT CG       0.25E+00    1.2     6.8458E-09        -8.0407660318  5.15E-14
+
+  *** SCF run converged in    12 steps ***
+
+
+  Electronic density on regular grids:         -3.1903625670        0.8096374330
+  Core density on regular grids:                4.0000000000       -0.0000000000
+  Hard and soft densities (Lebedev):          -10.0195459849       -9.2099085574
+  Total Rho_soft + Rho1_hard - Rho1_soft       -3.9999999944
+  Total charge density (r-space):               0.0000000056
+  Total Rho_soft + Rho0_soft (g-space):        -0.0000000059
+
+  Overlap energy of the core charge distribution:               0.00000000000381
+  Self energy of the core charge distribution:                 -7.75760677378165
+  Core Hamiltonian energy:                                      0.71707111972452
+  Hartree energy:                                               3.07113951823443
+  Exchange-correlation energy:                                 -1.16711693874433
+
+  GAPW| Exc from hard and soft atomic rho1:                    -1.01847667561361
+  GAPW| local Eh = 1 center integrals:                         -1.88577628161387
+
+  Total energy:                                                -8.04076603179070
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -8.040766031790714
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -8.040766031790710
+
+ FORCES| Atomic forces [hartree/bohr]
+ FORCES|   Atom     x               y               z               |f|
+ FORCES|      1 -1.33638113E-05  1.12945281E-04  1.12447758E-03   1.13021461E-03
+ FORCES|      2  1.48438650E-05 -1.12733399E-04 -1.12224417E-03   1.12798986E-03
+ FORCES| Sum     1.48005366E-06  2.11882234E-07  2.23341515E-06
+ FORCES| Total atomic force                                       2.68767486E-06
+
+ MD_INI| MD initialization
+ MD_INI| Potential energy [hartree]                          -0.804076603179E+01
+ MD_INI| Kinetic energy [hartree]                             0.000000000000E+00
+ MD_INI| Temperature [K]                                                0.000000
+ MD_INI| Cell volume [bohr^3]                                 6.748334583090E+03
+ MD_INI| Cell volume [ang^3]                                  1.000000000000E+03
+ MD_INI| Cell lengths [bohr]      1.88972613E+01  1.88972613E+01  1.88972613E+01
+ MD_INI| Cell lengths [ang]       1.00000000E+01  1.00000000E+01  1.00000000E+01
+ MD_INI| Cell angles [deg]        9.00000000E+01  9.00000000E+01  9.00000000E+01
+
+ -------------------------
+ MD STEP:            1 / 1
+ -------------------------
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -8.040766031815499
+
+ FORCES| Atomic forces [hartree/bohr]
+ FORCES|   Atom     x               y               z               |f|
+ FORCES|      1 -1.33637608E-05  1.12944894E-04  1.12447371E-03   1.13021072E-03
+ FORCES|      2  1.48437790E-05 -1.12732741E-04 -1.12223760E-03   1.12798326E-03
+ FORCES| Sum     1.48001821E-06  2.12152747E-07  2.23611304E-06
+ FORCES| Total atomic force                                       2.68991900E-06
+
+  Information at iteration step:           1
+  Total electronic density (r-space):          -3.1903625665        0.8096374335
+  Total energy:                                                -8.04076603181572
+  Energy difference to previous iteration step:                -0.00000000002501
+  Convergence:                                                      0.463565E+00
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -8.040766031815505
+
+ FORCES| Atomic forces [hartree/bohr]
+ FORCES|   Atom     x               y               z               |f|
+ FORCES|      1 -1.33637613E-05  1.12944898E-04  1.12447375E-03   1.13021076E-03
+ FORCES|      2  1.48437797E-05 -1.12732747E-04 -1.12223766E-03   1.12798332E-03
+ FORCES| Sum     1.48001840E-06  2.12151209E-07  2.23609717E-06
+ FORCES| Total atomic force                                       2.68990579E-06
+
+  Information at iteration step:           2
+  Total electronic density (r-space):          -3.1903625665        0.8096374335
+  Total energy:                                                -8.04076603181550
+  Energy difference to previous iteration step:                 0.00000000000022
+  Convergence:                                                      0.144096E-09
+
+  CONVERGENCE REACHED   0.00000000000022
+
+  Max deviation from orthonormalization:                           0.0000000000
+
+ MD| ***************************************************************************
+ MD| Step number                                                               1
+ MD| Time [fs]                                                          0.006047
+ MD| Conserved quantity [hartree]                            -0.804076603179E+01
+ MD| ---------------------------------------------------------------------------
+ MD|                                          Instantaneous             Averages
+ MD| CPU time per MD step [s]                     30.478892            30.478892
+ MD| Energy drift per atom [K]           0.000000000000E+00   0.000000000000E+00
+ MD| Potential energy [hartree]         -0.804076603182E+01  -0.804076603182E+01
+ MD| Kinetic energy [hartree]            0.247952109715E-10   0.247952109715E-10
+ MD| Temperature [K]                               0.000016             0.000016
+ MD| ***************************************************************************
+ MD| Estimated peak process memory after this step [MiB]                     481
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops     5 x     4 x     5                  600       0.0%    100.0%      0.0%     
+ flops    14 x     4 x     5                 1680       0.0%    100.0%      0.0%     
+ flops     5 x     4 x    14                 1680       0.0%    100.0%      0.0%     
+ flops     2 x     2 x     2                 1984       0.0%    100.0%      0.0%     
+ flops     2 x     2 x     5                 2440       0.0%    100.0%      0.0%     
+ flops     5 x     2 x     2                 3320       0.0%    100.0%      0.0%     
+ flops     5 x     5 x     5                 3750       0.0%    100.0%      0.0%     
+ flops     5 x     5 x     2                 4000       0.0%    100.0%      0.0%     
+ flops    14 x     4 x    14                 4704       0.0%    100.0%      0.0%     
+ flops     2 x     2 x    14                 6832       0.0%    100.0%      0.0%     
+ flops     5 x     2 x     5                 8600       0.0%    100.0%      0.0%     
+ flops    14 x     2 x     2                 9296       0.0%    100.0%      0.0%     
+ flops     5 x     5 x    14                10500       0.0%    100.0%      0.0%     
+ flops     5 x    14 x     5                10500       0.0%    100.0%      0.0%     
+ flops    14 x     5 x     5                10500       0.0%    100.0%      0.0%     
+ flops     5 x    14 x     2                11200       0.0%    100.0%      0.0%     
+ flops    14 x     2 x     5                24080       0.0%    100.0%      0.0%     
+ flops     5 x     2 x    14                24080       0.0%    100.0%      0.0%     
+ flops    14 x    14 x     5                29400       0.0%    100.0%      0.0%     
+ flops     5 x    14 x    14                29400       0.0%    100.0%      0.0%     
+ flops    14 x     5 x    14                29400       0.0%    100.0%      0.0%     
+ flops    14 x    14 x     2                31360       0.0%    100.0%      0.0%     
+ flops    14 x     2 x    14                67424       0.0%    100.0%      0.0%     
+ flops    14 x    14 x    14                82320       0.0%    100.0%      0.0%     
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                       409.050000E+03       0.0%    100.0%      0.0%
+ flops max/rank                    261.520000E+03       0.0%    100.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                               1008       0.0%    100.0%      0.0%
+ number of processed stacks                  1008       0.0%    100.0%      0.0%
+ average stack size                                     0.0       1.0       0.0
+ marketing flops                   420.706000E+03
+ -------------------------------------------------------------------------------
+ # multiplications                            415
+ max memory usage/rank               4.052931E+09
+ # max total images/rank                        1
+ # max 3D layers                                1
+ # MPI messages exchanged                    3320
+ MPI messages size (bytes):
+  total size                       469.208000E+03
+  min size                           0.000000E+00
+  max size                           1.568000E+03
+  average size                     141.327713E+00
+ MPI breakdown and total messages size (bytes):
+             size <=      128                2466                    40384
+       128 < size <=     8192                 854                   428824
+      8192 < size <=    32768                   0                        0
+     32768 < size <=   131072                   0                        0
+    131072 < size <=  4194304                   0                        0
+   4194304 < size <= 16777216                   0                        0
+  16777216 < size                               0                        0
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast               25                     12.
+ MP_Allreduce         2014                      9.
+ MP_Alltoall          2182                    207.
+ MP_ISend             3312                    129.
+ MP_IRecv             3312                     68.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 1     collocate ortho    CPU                                   1008      22.94%
+ 2     collocate ortho    CPU                                    784      17.84%
+ 1     integrate ortho    CPU                                    597      13.59%
+ 0     collocate ortho    CPU                                    532      12.11%
+ 2     integrate ortho    CPU                                    528      12.02%
+ 0     integrate ortho    CPU                                    285       6.49%
+ 3     collocate ortho    CPU                                    252       5.74%
+ 3     integrate ortho    CPU                                    219       4.98%
+ 2     collocate general  CPU                                     58       1.32%
+ 2     integrate general  CPU                                     52       1.18%
+ 4     integrate ortho    CPU                                     42       0.96%
+ 4     collocate ortho    CPU                                     28       0.64%
+ 3     integrate general  CPU                                      6       0.14%
+ 5     integrate ortho    CPU                                      3       0.07%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                          70690     0.000     0.000     5.646     6.973
+ 2d_local                           476     0.003     0.004     3.331     4.176
+ 1d_local                         70020     0.036     0.037     2.295     2.785
+ 2d_l_bw_o_108_108_27               180     1.823     2.352     1.823     2.352
+ 2d_l_fw_o_108_108_27               158     1.427     1.738     1.427     1.738
+ 1d_l_bw_o_108_2916                 180     0.910     1.164     0.910     1.164
+ 1d_l_fw_o_108_2916                 158     0.737     0.937     0.737     0.937
+ 1d_l_bw_o_216_9                  30240     0.258     0.271     0.258     0.271
+ 1d_l_fw_o_216_9                  29232     0.237     0.248     0.237     0.248
+ 1d_l_bw_o_108_18                  5346     0.053     0.061     0.053     0.061
+ 2d_l_bw_o_64_64_16                  18     0.043     0.051     0.043     0.051
+ 1d_l_fw_o_108_18                  4698     0.036     0.039     0.036     0.039
+ 2d_l_fw_o_64_64_16                  28     0.025     0.034     0.025     0.034
+ 1d_l_fw_o_64_1025                   28     0.006     0.023     0.006     0.023
+ register_2d_local                    8     0.000     0.000     0.016     0.016
+ 2d_l_fw_o_36_36_9                   28     0.004     0.005     0.004     0.005
+ 2d_l_bw_o_36_36_9                   18     0.004     0.005     0.004     0.005
+ register_1d_local                  186     0.000     0.001     0.004     0.004
+ register_2d_l_fw_o_108_108_27        1     0.004     0.004     0.004     0.004
+ 1d_l_bw_o_64_1025                   18     0.001     0.004     0.001     0.004
+ register_2d_l_fw_o_24_24_6           1     0.003     0.003     0.003     0.003
+ register_2d_l_fw_o_36_36_9           1     0.002     0.003     0.002     0.003
+ register_2d_l_bw_o_24_24_6           1     0.002     0.002     0.002     0.002
+ register_2d_l_bw_o_108_108_27        1     0.002     0.002     0.002     0.002
+ 1d_l_fw_o_36_327                    28     0.001     0.002     0.001     0.002
+ register_2d_l_bw_o_36_36_9           1     0.002     0.002     0.002     0.002
+ register_1d_l_bw_o_216_9            60     0.001     0.002     0.001     0.002
+ 1d_l_bw_o_36_327                    18     0.000     0.001     0.000     0.001
+ 2d_l_fw_o_24_24_6                   28     0.001     0.001     0.001     0.001
+ register_2d_l_fw_o_64_64_16          1     0.001     0.001     0.001     0.001
+ 2d_l_bw_o_24_24_6                   18     0.001     0.001     0.001     0.001
+ 1d_l_fw_o_24_145                    28     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_216_9            58     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_108_18           30     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_24_145                    18     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_108_18           29     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_108_2916          1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_108_2916          1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_24_145            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_36_327            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_24_145            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_36_327            1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_64_64_16          1     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_216_1                     28     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_216_1             1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_64_1025           1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_64_1025           1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  7          22          22
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 481
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group               62
+ MP_Bcast              227                 127454.
+ MP_Allreduce         1206                    637.
+ MP_Sync                34
+ MP_Alltoall           673               11873609.
+ MP_SendRecv           481                1019614.
+ MP_ISendRecv          303                1287400.
+ MP_Wait               303
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ S. Andermatt, J. Cha, F. Schiffmann, J. VandeVondele.
+ J. Chem. Theory Comput. 12, 3214-3227 (2016).
+ Combining Linear-Scaling DFT with Subsystem DFT in Born Oppenheimer and 
+ Ehrenfest Molecular Dynamics Simulations: From Molecules to a Virus in 
+ Solution.
+ https://doi.org/10.1021/acs.jctc.6b00398
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ L. Genovese, T. Deutsch, S. Goedecker.
+ J. Chem. Phys. 127, 054704 (2007).
+ Efficient and accurate three-dimensional Poisson solver for surface problems.
+ https://doi.org/10.1063/1.2754685
+
+ T. D. Kühne, M. Krack, F. R. Mohamed, M. Parrinello.
+ Phys. Rev. Lett. 98, 066401 (2007).
+ Efficient and accurate Car-Parrinello-like approach to Born-Oppenheimer 
+ molecular dynamics.
+ https://doi.org/10.1103/PhysRevLett.98.066401
+
+ L. Genovese, T. Deutsch, A. Neelov, S. Goedecker, G. Beylkin.
+ J. Chem. Phys. 125, 074105 (2006).
+ Efficient solution of Poisson's equation with free boundary conditions.
+ https://doi.org/10.1063/1.2335442
+
+ J. Kolafa.
+ J. Comput. Chem. 25, 335-342 (2004).
+ Time-reversible always stable predictor-corrector method for molecular dynamics 
+ of polarizable molecules.
+ https://doi.org/10.1002/jcc.10385
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 118, 4365-4369 (2003).
+ An efficient orbital transformation method for electronic structure 
+ calculations.
+ https://doi.org/10.1063/1.1543154
+
+ T. Kunert, R. Schmidt.
+ Eur. Phys. J. D 25, 15-24 (2003).
+ Non-adiabatic quantum molecular dynamics: General formalism and case study 
+ H-2(+) in strong laser fields.
+ https://doi.org/10.1140/epjd/e2003-00086-8
+
+ M. Krack, M. Parrinello.
+ Phys. Chem. Chem. Phys. 2, 2105-2112 (2000).
+ All-electron ab-initio molecular dynamics.
+ https://doi.org/10.1039/b001167n
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Theor. Chem. Acc. 103, 124-140 (1999).
+ The Gaussian and augmented-plane-wave density functional method for ab initio 
+ molecular dynamics simulations.
+ https://doi.org/10.1007/s002140050523
+
+ J. P. Perdew, K. Burke, M. Ernzerhof.
+ Phys. Rev. Lett. 77, 3865-3868 (1996).
+ Generalized gradient approximation made simple.
+ https://doi.org/10.1103/PhysRevLett.77.3865
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.011    0.016   30.775   30.775
+ qs_mol_dyn_low                       1  2.0    0.005    0.006   30.492   30.514
+ rebuild_ks_matrix                   29  6.7    0.000    0.000   25.412   25.413
+ qs_ks_build_kohn_sham_matrix        29  7.7    0.013    0.015   25.412   25.413
+ qs_energies                          4  4.2    0.001    0.001   24.607   24.608
+ scf_env_do_scf                       1  4.0    0.000    0.000   23.376   23.376
+ qs_ks_update_qs_env                 27  5.8    0.000    0.000   22.379   22.380
+ scf_env_do_scf_inner_loop           23  5.0    0.002    0.005   21.974   21.992
+ fft_wrap_pw1pw2                    476 10.4    0.011    0.013   17.486   17.820
+ fft_wrap_pw1pw2_150                338 11.5    0.683    0.933   16.775   17.378
+ fft3d_ps                           476 12.4    6.712    8.638   14.600   15.522
+ qs_vxc_create                       29  8.7    0.001    0.001   12.303   12.433
+ xc_vxc_pw_create                    18  9.4    0.098    0.128    9.531    9.661
+ mp_alltoall_z22v                   476 14.4    5.764    9.566    5.764    9.566
+ xc_rho_set_and_dset_create          29 10.7    0.779    1.084    7.730    7.789
+ pw_poisson_solve                    29  8.7    0.230    0.315    6.563    6.563
+ x_to_yz                            234 13.8    1.266    1.984    4.340    5.755
+ yz_to_x                            242 13.0    0.830    1.253    3.520    4.918
+ qs_rho_update_rho_low               28  5.9    0.001    0.001    4.602    4.605
+ calculate_rho_elec                  28  6.9    0.035    0.035    4.594    4.597
+ density_rs2pw                       28  7.9    0.002    0.002    4.137    4.313
+ xc_pw_divergence                    18 10.4    0.339    0.487    4.169    4.195
+ velocity_verlet                      1  3.0    0.001    0.001    3.640    3.651
+ qs_forces                            3  3.7    0.001    0.001    3.047    3.047
+ qs_ks_update_qs_env_forces           3  4.7    0.000    0.000    3.038    3.038
+ xc_exc_calc                         11 10.0    0.014    0.014    2.771    2.772
+ prepare_gapw_den                    29  8.7    0.001    0.001    2.339    2.447
+ put_rho0_on_grid                    29  9.7    0.037    0.039    2.295    2.404
+ ps_wavelet_solve                    29  9.7    1.387    1.621    2.107    2.136
+ sum_up_and_integrate                18  8.4    0.001    0.001    1.922    1.930
+ mp_sum_d                          1019  6.2    1.044    1.901    1.044    1.901
+ integrate_v_rspace                  18  9.4    0.001    0.001    1.881    1.898
+ potential_pw2rs                     18 10.4    0.002    0.003    1.833    1.850
+ xc_functional_eval                 145 11.2    0.001    0.001    1.696    1.781
+ pbe_lda_eval                       145 12.2    1.695    1.780    1.695    1.780
+ propagation_step                     2  4.0    0.000    0.000    1.564    1.564
+ transfer_rs2pw                     141  9.3    0.003    0.003    1.486    1.549
+ transfer_pw2rs                     101 10.9    0.002    0.002    1.423    1.463
+ init_scf_loop                        1  5.0    0.000    0.000    1.383    1.383
+ transfer_rs2pw_150                  57 10.8    0.675    0.890    1.289    1.343
+ transfer_pw2rs_150                  47 11.3    0.585    0.802    1.223    1.263
+ pw_scatter_p                       234 12.8    0.802    1.195    0.802    1.195
+ mp_sendrecv_dv                     423 11.3    0.736    1.013    0.736    1.013
+ pw_gather_p                        242 12.0    0.686    0.943    0.686    0.943
+ mp_waitall_1                     13583 14.7    0.660    0.907    0.660    0.907
+ integrate_vhg0_rspace               29  8.7    0.004    0.012    0.840    0.876
+ cp2k_distribution_to_z_slices       29  9.7    0.219    0.319    0.649    0.841
+ fft_wrap_pw1pw2_50                  46 10.9    0.018    0.026    0.575    0.826
+ calc_update_rho                      4  4.5    0.000    0.000    0.682    0.682
+ mp_alltoall_z34                     30 10.7    0.448    0.635    0.448    0.635
+ pw_nn_compose_r                     29 11.7    0.091    0.107    0.373    0.621
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 0
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-02 09:27:12.648
+ ***** ** ***  *** **   PROGRAM RAN ON                                 n2lcn0158
+ **    ****   ******    PROGRAM RAN BY                                  eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                                108158
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/hpc-prf-metdyn/eprop2d1_Jan/
+                                           54_Claude/cp2k_scf_closed_shell/0101_
+                                           gapw_double_build/LiH/emd_fix

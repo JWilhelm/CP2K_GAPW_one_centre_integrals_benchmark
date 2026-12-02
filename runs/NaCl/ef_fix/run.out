@@ -1,0 +1,966 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               4
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-02 09:33:59.020
+ ***** ** ***  *** **   PROGRAM STARTED ON                             n2lcn0158
+ **    ****   ******    PROGRAM STARTED BY                              eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                                113032
+  **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-metdyn/eprop2d1_Jan/
+                                           54_Claude/cp2k_scf_closed_shell/0101_
+                                           gapw_double_build/NaCl/ef_fix
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   9d1a1cc6b2
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack openblas l
+ CP2K|            ibwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-02 08:53:10
+ CP2K| Program compiled on                                               n2hcn01
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
+ CP2K|                        k_scf_closed_shell/0000_build_stab_master/build_g1
+ CP2K| Program executable     /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
+ CP2K|                        k_scf_closed_shell/0000_build_stab_master/runtime_
+ CP2K|                        g1/cp2k.psmp
+ CP2K| Data directory path    /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
+ CP2K|                        k_scf_closed_shell/0000_build_stab_master/sourceG1
+ CP2K|                        /data
+ CP2K| Input file name                                                   run.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                NaCl_ef_fix
+ GLOBAL| Run type                                                   ENERGY_FORCE
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization requested                          F
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             4
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                       256M
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal           1056620480    1056620480    1056620480    1056620480
+ MEMORY| MemFree             978626240     978626240     978634684     978632573
+ MEMORY| Buffers                207564        207564        207564        207564
+ MEMORY| Cached               10574452      10574452      10574452      10574452
+ MEMORY| Slab                  2215220       2215220       2215220       2215220
+ MEMORY| SReclaimable           384840        384840        384840        384840
+ MEMORY| MemLikelyFree       977301356     977301356     977309800     977307689
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   2
+                             - Atoms:                                          2
+                             - Shell sets:                                     2
+                             - Shells:                                        10
+                             - Primitive Cartesian functions:                 11
+                             - Cartesian basis functions:                     23
+                             - Spherical basis functions:                     22
+
+  Maximum angular momentum of- Orbital basis functions:                        2
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      2
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             300
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-08
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       0.00E+00
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                         16
+ Number of occupied orbitals:                                                  8
+ Number of molecular orbitals:                                                 8
+
+ Number of orbital functions:                                                 22
+ Number of independent orbital functions:                                     22
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  ----------------------------------- OT ---------------------------------------
+  Minimizer      : CG                  : conjugate gradient
+  Preconditioner : FULL_ALL            : diagonalization, state selective
+  Lattice FFT   : OFF
+  Precond_solver : DEFAULT
+  Line search    : 2PNT                : 2 energies, one gradient
+  stepsize       :    0.15000000                  energy_gap     :    0.08000000
+  eps_taylor     :   0.10000E-15                  max_taylor     :             4
+  ----------------------------------- OT ---------------------------------------
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     1 OT CG       0.15E+00    1.6     0.16877663       -61.9139417816 -6.19E+01
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.13E+00    0.9                      -62.2149418817
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     2 OT CG       0.13E+00    1.2     0.13914555       -62.2221771853 -3.08E-01
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.11E+00    0.8                      -62.4110526532
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     3 OT CG       0.11E+00    1.2     0.13581739       -62.4501922491 -2.28E-01
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.44E-01    0.8                      -62.4074602241
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     4 OT CG       0.44E-01    1.2     0.15801221       -62.4744056988 -2.42E-02
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.10E+00    0.8                      -62.6229544326
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     5 OT CG       0.10E+00    1.2     0.10306850       -62.6941936190 -2.20E-01
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.97E-01    0.8                      -62.7816035011
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     6 OT CG       0.97E-01    1.2     0.04378589       -62.7817293787 -8.75E-02
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.21E+00    0.8                      -62.8073595771
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     7 OT CG       0.21E+00    1.2     0.02525801       -62.8180981581 -3.64E-02
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.16E+00    0.7                      -62.8256916022
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     8 OT CG       0.16E+00    1.2     0.01757786       -62.8269298562 -8.83E-03
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.13E+00    0.8                      -62.8302782288
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     9 OT CG       0.13E+00    1.2     0.01070979       -62.8304317967 -3.50E-03
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.15E+00    0.7                      -62.8319142799
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    10 OT CG       0.15E+00    1.2     0.00548414       -62.8319459224 -1.51E-03
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.16E+00    0.7                      -62.8323605976
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    11 OT CG       0.16E+00    1.2     0.00310698       -62.8323611868 -4.15E-04
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.21E+00    0.8                      -62.8325271048
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    12 OT CG       0.21E+00    1.2     0.00236062       -62.8325386833 -1.77E-04
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.14E+00    0.8                      -62.8325939769
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    13 OT CG       0.14E+00    1.2     0.00187724       -62.8326089294 -7.02E-05
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.10E+00    0.7                      -62.8326367011
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    14 OT CG       0.10E+00    1.2     0.00086587       -62.8326412205 -3.23E-05
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.19E+00    0.7                      -62.8326512204
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    15 OT CG       0.19E+00    1.2     0.00051929       -62.8326538767 -1.27E-05
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.15E+00    0.7                      -62.8326570000
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    16 OT CG       0.15E+00    1.2     0.00027708       -62.8326573421 -3.47E-06
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.17E+00    0.8                      -62.8326584654
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    17 OT CG       0.17E+00    1.2     0.00016465       -62.8326584874 -1.15E-06
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.14E+00    0.8                      -62.8326588062
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    18 OT CG       0.14E+00    1.2     0.00012191       -62.8326588212 -3.34E-07
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.11E+00    0.8                      -62.8326589435
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    19 OT CG       0.11E+00    1.1     0.00007118       -62.8326589586 -1.37E-07
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.17E+00    0.7                      -62.8326590230
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    20 OT CG       0.17E+00    1.0     0.00004101       -62.8326590335 -7.49E-08
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.20E+00    0.7                      -62.8326590622
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    21 OT CG       0.20E+00    1.0     0.00002388       -62.8326590629 -2.94E-08
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.18E+00    0.7                      -62.8326590716
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    22 OT CG       0.18E+00    1.2     0.00001780       -62.8326590717 -8.83E-09
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.16E+00    0.7                      -62.8326590763
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    23 OT CG       0.16E+00    1.2     0.00001333       -62.8326590763 -4.55E-09
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.12E+00    0.8                      -62.8326590779
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    24 OT CG       0.12E+00    1.2     0.00000980       -62.8326590781 -1.86E-09
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.14E+00    0.8                      -62.8326590793
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    25 OT CG       0.14E+00    1.2     0.00000495       -62.8326590793 -1.19E-09
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.20E+00    0.8                      -62.8326590797
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    26 OT CG       0.20E+00    1.2     0.00000302       -62.8326590798 -4.32E-10
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.17E+00    0.7                      -62.8326590799
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    27 OT CG       0.17E+00    1.2     0.00000167       -62.8326590799 -1.40E-10
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.14E+00    0.7                      -62.8326590799
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    28 OT CG       0.14E+00    1.2     0.00000111       -62.8326590799 -3.46E-11
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.11E+00    0.7                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    29 OT CG       0.11E+00    1.2     0.00000071       -62.8326590800 -1.20E-11
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.13E+00    0.8                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    30 OT CG       0.13E+00    1.2     0.00000040       -62.8326590800 -5.64E-12
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.16E+00    0.7                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    31 OT CG       0.16E+00    1.2     0.00000019       -62.8326590800 -2.27E-12
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.14E+00    0.7                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    32 OT CG       0.14E+00    1.2     0.00000010       -62.8326590800 -3.77E-13
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.10E+00    0.7                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    33 OT CG       0.10E+00    1.1     0.00000007       -62.8326590800 -8.53E-14
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.40E+00    0.6                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    34 OT CG       0.40E+00    0.9     0.00000013       -62.8326590800 -2.84E-14
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.70E-01    0.5                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    35 OT CG       0.70E-01    0.9     0.00000007       -62.8326590800  2.13E-14
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.48E-01    0.6                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    36 OT CG       0.48E-01    1.0     0.00000004       -62.8326590800 -7.11E-15
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.19E+00    0.7                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    37 OT CG       0.19E+00    1.2     0.00000002       -62.8326590800  0.00E+00
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.38E+00    0.7                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    38 OT CG       0.38E+00    1.2     0.00000006       -62.8326590800  2.56E-13
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.52E-01    0.8                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    39 OT CG       0.52E-01    1.2     0.00000002       -62.8326590800  6.39E-14
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.21E+00    0.7                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    40 OT CG       0.21E+00    1.1     0.00000003       -62.8326590800  2.13E-14
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.42E+00    0.8                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    41 OT CG       0.42E+00    1.2     0.00000012       -62.8326590800  2.77E-13
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.70E-01    0.8                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    42 OT CG       0.70E-01    1.2     0.00000002       -62.8326590800 -6.39E-14
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.14E+00    0.8                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    43 OT CG       0.14E+00    1.2     0.00000002       -62.8326590800  6.39E-14
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.28E+00    0.8                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    44 OT CG       0.28E+00    1.2     0.00000009       -62.8326590800  1.35E-13
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+     - OT LS       0.51E-01    0.8                      -62.8326590800
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+    45 OT CG       0.51E-01    1.2     8.3310E-09       -62.8326590800 -5.68E-14
+
+  *** SCF run converged in    45 steps ***
+
+
+  Electronic density on regular grids:        -13.4903581137        2.5096418863
+  Core density on regular grids:                7.0000000000       -9.0000000000
+  Hard and soft densities (Lebedev):           -8.8858521604       -6.3762103292
+  Total Rho_soft + Rho1_hard - Rho1_soft      -15.9999999448
+  Total charge density (r-space):              -8.9999999448
+  Total Rho_soft + Rho0_soft (g-space):        -0.0000000096
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -160.65642409561110
+  Core Hamiltonian energy:                                     41.83651482836998
+  Hartree energy:                                              26.64814310892318
+  Exchange-correlation energy:                                 -6.81702729710392
+
+  GAPW| Exc from hard and soft atomic rho1:                    -3.27490746357258
+  GAPW| local Eh = 1 center integrals:                         39.43104183903255
+
+  Total energy:                                               -62.83265907996189
+
+ *** WARNING in pw/ps_wavelet_methods.F:236 :: Density non-zero on the ***
+ *** edges of the unit cell: wrong results in WAVELET solver           ***
+
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -62.832659079961815
+
+ FORCES| Atomic forces [hartree/bohr]
+ FORCES|   Atom     x               y               z               |f|
+ FORCES|      1 -6.97959350E-04 -2.36547526E-04  1.08985448E-02   1.09234327E-02
+ FORCES|      2  6.97556151E-04  2.36055910E-04 -1.07547489E-02   1.07799318E-02
+ FORCES| Sum    -4.03198749E-07 -4.91616611E-07  1.43795963E-04
+ FORCES| Total atomic force                                       1.43797369E-04
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops     9 x     9 x     8               117936       0.0%    100.0%      0.0%     
+ flops    13 x     9 x     8               170352       0.0%    100.0%      0.0%     
+ flops    13 x    13 x     8               246064       0.0%    100.0%      0.0%     
+ flops     8 x     8 x     9               260352       0.0%    100.0%      0.0%     
+ flops     9 x     8 x     9               311040       0.0%    100.0%      0.0%     
+ flops     9 x     8 x     8               361728       0.0%    100.0%      0.0%     
+ flops     8 x     8 x    13               376064       0.0%    100.0%      0.0%     
+ flops    13 x     8 x     9               449280       0.0%    100.0%      0.0%     
+ flops     9 x     8 x    13               449280       0.0%    100.0%      0.0%     
+ flops     8 x     8 x     8               498688       0.0%    100.0%      0.0%     
+ flops    13 x     8 x     8               522496       0.0%    100.0%      0.0%     
+ flops    13 x     8 x    13               648960       0.0%    100.0%      0.0%     
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         4.412240E+06       0.0%    100.0%      0.0%
+ flops max/rank                      3.001904E+06       0.0%    100.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                               2800       0.0%    100.0%      0.0%
+ number of processed stacks                  2800       0.0%    100.0%      0.0%
+ average stack size                                     0.0       1.0       0.0
+ marketing flops                     4.591040E+06
+ -------------------------------------------------------------------------------
+ # multiplications                           1361
+ max memory usage/rank              14.508691E+09
+ # max total images/rank                        1
+ # max 3D layers                                1
+ # MPI messages exchanged                   10888
+ MPI messages size (bytes):
+  total size                         3.263360E+06
+  min size                           0.000000E+00
+  max size                           1.352000E+03
+  average size                     299.720795E+00
+ MPI breakdown and total messages size (bytes):
+             size <=      128                6261                        0
+       128 < size <=     8192                4627                  3263360
+      8192 < size <=    32768                   0                        0
+     32768 < size <=   131072                   0                        0
+    131072 < size <=  4194304                   0                        0
+   4194304 < size <= 16777216                   0                        0
+  16777216 < size                               0                        0
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast               13                     12.
+ MP_Allreduce         6550                      8.
+ MP_Alltoall          4598                    130.
+ MP_ISend            10880                    225.
+ MP_IRecv            10880                     99.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 2     collocate ortho    CPU                                   1440      21.46%
+ 3     collocate ortho    CPU                                   1440      21.46%
+ 4     collocate ortho    CPU                                   1440      21.46%
+ 3     integrate ortho    CPU                                    736      10.97%
+ 4     integrate ortho    CPU                                    736      10.97%
+ 2     integrate ortho    CPU                                    720      10.73%
+ 2     collocate general  CPU                                     90       1.34%
+ 2     integrate general  CPU                                     89       1.33%
+ 5     integrate ortho    CPU                                     16       0.24%
+ 0     collocate general  CPU                                      1       0.01%
+ 1     integrate general  CPU                                      1       0.01%
+ 3     integrate general  CPU                                      1       0.01%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                         215654     0.000     0.000    16.375    19.888
+ 2d_local                          1405     0.009     0.011     9.630    11.805
+ 1d_local                        213689     0.108     0.112     6.725     8.083
+ 2d_l_bw_o_108_108_27               542     5.401     6.701     5.401     6.701
+ 2d_l_fw_o_108_108_27               455     4.004     4.831     4.004     4.831
+ 1d_l_bw_o_108_2916                 542     2.670     3.401     2.670     3.401
+ 1d_l_fw_o_108_2916                 455     2.103     2.670     2.103     2.670
+ 1d_l_bw_o_216_9                  91728     0.774     0.802     0.774     0.802
+ 1d_l_fw_o_216_9                  90720     0.730     0.755     0.730     0.755
+ 1d_l_bw_o_108_18                 15228     0.142     0.151     0.142     0.151
+ 2d_l_bw_o_64_64_16                  46     0.107     0.142     0.107     0.142
+ 1d_l_fw_o_108_18                 14580     0.108     0.110     0.108     0.110
+ 2d_l_fw_o_64_64_16                  90     0.082     0.103     0.082     0.103
+ 1d_l_fw_o_64_1025                   90     0.017     0.067     0.017     0.067
+ 2d_l_fw_o_36_36_9                   90     0.013     0.016     0.013     0.016
+ register_2d_local                    8     0.000     0.000     0.015     0.015
+ 2d_l_bw_o_36_36_9                   46     0.010     0.012     0.010     0.012
+ 1d_l_bw_o_64_1025                   46     0.002     0.010     0.002     0.010
+ 1d_l_fw_o_36_327                    90     0.001     0.006     0.001     0.006
+ register_1d_local                  552     0.001     0.002     0.005     0.006
+ register_2d_l_fw_o_108_108_27        1     0.003     0.003     0.003     0.003
+ 1d_l_bw_o_36_327                    46     0.001     0.003     0.001     0.003
+ 2d_l_fw_o_24_24_6                   90     0.003     0.003     0.003     0.003
+ register_2d_l_fw_o_36_36_9           1     0.003     0.003     0.003     0.003
+ register_2d_l_fw_o_24_24_6           1     0.002     0.003     0.002     0.003
+ register_2d_l_bw_o_24_24_6           1     0.002     0.002     0.002     0.002
+ register_2d_l_bw_o_108_108_27        1     0.002     0.002     0.002     0.002
+ register_1d_l_bw_o_216_9           182     0.002     0.002     0.002     0.002
+ register_2d_l_bw_o_36_36_9           1     0.002     0.002     0.002     0.002
+ 2d_l_bw_o_24_24_6                   46     0.001     0.002     0.001     0.002
+ 1d_l_fw_o_24_145                    90     0.000     0.001     0.000     0.001
+ 1d_l_bw_o_24_145                    46     0.000     0.001     0.000     0.001
+ register_2d_l_fw_o_64_64_16          1     0.001     0.001     0.001     0.001
+ register_1d_l_fw_o_216_9           180     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_108_18           91     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_108_18           90     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_108_2916          1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_108_2916          1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_36_327            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_24_145            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_24_145            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_36_327            1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_64_64_16          1     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_216_1                     28     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_216_1             1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_64_1025           1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_64_1025           1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  7          22          22
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 487
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group               94
+ MP_Bcast             1096                  15699.
+ MP_Allreduce         4563                    444.
+ MP_Sync               101
+ MP_Alltoall          1911               12364389.
+ MP_SendRecv          1533                1017000.
+ MP_ISendRecv          825                1363064.
+ MP_Wait               825
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ L. Genovese, T. Deutsch, S. Goedecker.
+ J. Chem. Phys. 127, 054704 (2007).
+ Efficient and accurate three-dimensional Poisson solver for surface problems.
+ https://doi.org/10.1063/1.2754685
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 127, 114105 (2007).
+ Gaussian basis sets for accurate calculations on molecular systems in gas and 
+ condensed phases.
+ https://doi.org/10.1063/1.2770708
+
+ L. Genovese, T. Deutsch, A. Neelov, S. Goedecker, G. Beylkin.
+ J. Chem. Phys. 125, 074105 (2006).
+ Efficient solution of Poisson's equation with free boundary conditions.
+ https://doi.org/10.1063/1.2335442
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 118, 4365-4369 (2003).
+ An efficient orbital transformation method for electronic structure 
+ calculations.
+ https://doi.org/10.1063/1.1543154
+
+ M. Krack, M. Parrinello.
+ Phys. Chem. Chem. Phys. 2, 2105-2112 (2000).
+ All-electron ab-initio molecular dynamics.
+ https://doi.org/10.1039/b001167n
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Theor. Chem. Acc. 103, 124-140 (1999).
+ The Gaussian and augmented-plane-wave density functional method for ab initio 
+ molecular dynamics simulations.
+ https://doi.org/10.1007/s002140050523
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ J. P. Perdew, K. Burke, M. Ernzerhof.
+ Phys. Rev. Lett. 77, 3865-3868 (1996).
+ Generalized gradient approximation made simple.
+ https://doi.org/10.1103/PhysRevLett.77.3865
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.010    0.011   86.731   86.731
+ qs_forces                            1  2.0    0.000    0.000   86.476   86.476
+ qs_energies                          1  3.0    0.000    0.000   85.431   85.431
+ scf_env_do_scf                       1  4.0    0.000    0.001   85.086   85.086
+ scf_env_do_scf_inner_loop           89  5.0    0.008    0.017   83.540   83.546
+ rebuild_ks_matrix                   90  7.0    0.001    0.001   71.474   71.477
+ qs_ks_build_kohn_sham_matrix        90  8.0    0.036    0.043   71.473   71.477
+ qs_ks_update_qs_env                 90  6.0    0.001    0.001   70.446   70.452
+ fft_wrap_pw1pw2                   1405 10.6    0.032    0.036   49.759   50.901
+ fft_wrap_pw1pw2_150                997 11.8    1.981    2.715   47.755   49.610
+ fft3d_ps                          1405 12.6   19.413   24.691   41.520   44.104
+ qs_vxc_create                       90  9.0    0.003    0.003   34.465   34.735
+ mp_alltoall_z22v                  1405 14.6   16.363   26.703   16.363   26.703
+ xc_vxc_pw_create                    46  9.9    0.238    0.326   23.696   23.965
+ xc_rho_set_and_dset_create          90 11.0    2.266    3.227   22.760   23.083
+ pw_poisson_solve                    90  9.0    0.693    0.935   18.693   18.693
+ x_to_yz                            680 14.1    3.497    5.487   12.241   16.340
+ qs_rho_update_rho_low               90  6.0    0.003    0.003   13.786   13.799
+ calculate_rho_elec                  90  7.0    0.110    0.111   13.765   13.778
+ yz_to_x                            725 13.1    2.198    3.240    9.818   13.574
+ density_rs2pw                       90  8.0    0.006    0.006   12.415   12.888
+ xc_pw_divergence                    46 10.9    0.863    1.223   10.581   10.881
+ xc_exc_calc                         44 10.0    0.056    0.058   10.766   10.767
+ prepare_gapw_den                    90  9.0    0.002    0.002    7.026    7.386
+ put_rho0_on_grid                    90 10.0    0.113    0.123    6.951    7.311
+ ps_wavelet_solve                    90 10.0    4.206    4.910    6.180    6.255
+ mp_sum_d                          2487  9.4    3.156    5.802    3.156    5.802
+ xc_functional_eval                 270 11.6    0.002    0.003    4.964    5.297
+ pbe_lda_eval                       270 12.6    4.962    5.294    4.962    5.294
+ transfer_rs2pw                     451  9.4    0.008    0.009    4.651    4.921
+ sum_up_and_integrate                46  8.9    0.002    0.002    4.527    4.538
+ integrate_v_rspace                  46  9.9    0.002    0.003    4.422    4.455
+ potential_pw2rs                     46 10.9    0.005    0.006    4.333    4.377
+ transfer_rs2pw_150                 181 11.0    2.078    2.747    4.011    4.269
+ transfer_pw2rs                     275 11.3    0.005    0.005    3.406    3.558
+ pw_scatter_p                       680 13.1    2.346    3.422    2.346    3.422
+ transfer_pw2rs_150                 137 11.6    1.631    2.238    3.074    3.238
+ mp_sendrecv_dv                    1353 11.4    2.336    3.201    2.336    3.201
+ pw_gather_p                        725 12.1    1.892    2.614    1.892    2.614
+ integrate_vhg0_rspace               90  9.0    0.010    0.025    2.491    2.587
+ fft_wrap_pw1pw2_50                 136 11.0    0.053    0.075    1.656    2.399
+ cp2k_distribution_to_z_slices       90 10.0    0.727    1.091    1.889    2.385
+ mp_waitall_1                     44377 15.2    1.622    2.363    1.622    2.363
+ pw_nn_compose_r                     90 12.0    0.271    0.323    1.086    1.809
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 90
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-02 09:35:28.394
+ ***** ** ***  *** **   PROGRAM RAN ON                                 n2lcn0158
+ **    ****   ******    PROGRAM RAN BY                                  eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                                113032
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/hpc-prf-metdyn/eprop2d1_Jan/
+                                           54_Claude/cp2k_scf_closed_shell/0101_
+                                           gapw_double_build/NaCl/ef_fix
