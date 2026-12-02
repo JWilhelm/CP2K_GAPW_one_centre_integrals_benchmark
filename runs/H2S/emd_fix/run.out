@@ -18,30 +18,30 @@
  DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
 
 
-  **** **** ******  **  PROGRAM STARTED AT               2026-12-02 09:31:52.159
- ***** ** ***  *** **   PROGRAM STARTED ON                             n2lcn0158
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-02 10:12:24.142
+ ***** ** ***  *** **   PROGRAM STARTED ON                             n2lcn0109
  **    ****   ******    PROGRAM STARTED BY                              eprop2d1
- ***** **    ** ** **   PROGRAM PROCESS ID                                111211
+ ***** **    ** ** **   PROGRAM PROCESS ID                                 10730
   **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-metdyn/eprop2d1_Jan/
                                            54_Claude/cp2k_scf_closed_shell/0101_
-                                           gapw_double_build/H2S/emd_fix
+                                           gapw_v2/H2S/emd_fix
 
  CP2K| version string:                 CP2K version 2026.2 (Development Version)
  CP2K| source code revision number:                                   9d1a1cc6b2
  CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack openblas l
  CP2K|            ibwignernj
  CP2K| is freely available from                            https://www.cp2k.org/
- CP2K| Program compiled at                                   2026-12-02 08:53:10
- CP2K| Program compiled on                                               n2hcn01
+ CP2K| Program compiled at                                   2026-12-02 10:10:13
+ CP2K| Program compiled on                                             n2lcn0162
  CP2K| Program compiled with                                  GCC version 14.3.0
  CP2K| Program compiled for                                               x86_64
  CP2K| Program compiled in    /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
- CP2K|                        k_scf_closed_shell/0000_build_stab_master/build_g1
+ CP2K|                        k_scf_closed_shell/0000_build_stab_master/build_g2
  CP2K| Program executable     /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
  CP2K|                        k_scf_closed_shell/0000_build_stab_master/runtime_
- CP2K|                        g1/cp2k.psmp
+ CP2K|                        g2/cp2k.psmp
  CP2K| Data directory path    /scratch/hpc-prf-metdyn/eprop2d1_Jan/54_Claude/cp2
- CP2K|                        k_scf_closed_shell/0000_build_stab_master/sourceG1
+ CP2K|                        k_scf_closed_shell/0000_build_stab_master/sourceG2
  CP2K|                        /data
  CP2K| Input file name                                                   run.inp
 
@@ -73,13 +73,13 @@
 
  MEMORY| system memory details [Kb]
  MEMORY|                        rank 0           min           max       average
- MEMORY| MemTotal           1056620480    1056620480    1056620480    1056620480
- MEMORY| MemFree             979869008     979869008     979914064     979901776
- MEMORY| Buffers                207564        207564        207564        207564
- MEMORY| Cached               10575460      10575460      10575460      10575460
- MEMORY| Slab                  2206660       2206660       2206660       2206660
- MEMORY| SReclaimable           384884        384884        384884        384884
- MEMORY| MemLikelyFree       978544812     978544812     978589868     978577580
+ MEMORY| MemTotal           1056620504    1056620504    1056620504    1056620504
+ MEMORY| MemFree             990013356     990013356     990111828     990087210
+ MEMORY| Buffers                138104        138104        138104        138104
+ MEMORY| Cached                9641560       9641560       9641560       9641560
+ MEMORY| Slab                  2209688       2209688       2209688       2209688
+ MEMORY| SReclaimable           418992        418992        418992        418992
+ MEMORY| MemLikelyFree       988610064     988610064     988708536     988683918
 
  GLOBAL| FFT backend in use                                                 FFTW
  GLOBAL| FFTW guru interface                                                   T
@@ -201,51 +201,51 @@
 
   Step     Update method      Time    Convergence         Total energy    Change
   ------------------------------------------------------------------------------
-     1 OT CG       0.15E+00    1.6     0.24732335       -11.0350128261 -1.10E+01
-     - OT LS       0.10E+00    0.8                      -11.2591593646
-     2 OT CG       0.10E+00    1.3     0.08444607       -11.3363969238 -3.01E-01
+     1 OT CG       0.15E+00    1.3     0.24732335       -11.0350128261 -1.10E+01
+     - OT LS       0.10E+00    0.7                      -11.2591593646
+     2 OT CG       0.10E+00    1.1     0.08444607       -11.3363969238 -3.01E-01
      - OT LS       0.12E+00    0.7                      -11.3728719103
      3 OT CG       0.12E+00    1.2     0.03417620       -11.3734699796 -3.71E-02
-     - OT LS       0.11E+00    0.8                      -11.3792539835
+     - OT LS       0.11E+00    0.7                      -11.3792539835
      4 OT CG       0.11E+00    1.2     0.01423285       -11.3792857822 -5.82E-03
      - OT LS       0.11E+00    0.7                      -11.3802936887
      5 OT CG       0.11E+00    1.2     0.00442543       -11.3802936899 -1.01E-03
      - OT LS       0.13E+00    0.7                      -11.3804047713
      6 OT CG       0.13E+00    1.2     0.00164555       -11.3804070958 -1.13E-04
-     - OT LS       0.12E+00    0.8                      -11.3804217440
-     7 OT CG       0.12E+00    1.2     0.00051406       -11.3804218070 -1.47E-05
+     - OT LS       0.12E+00    0.7                      -11.3804217440
+     7 OT CG       0.12E+00    1.1     0.00051406       -11.3804218070 -1.47E-05
      - OT LS       0.98E-01    0.7                      -11.3804229453
-     8 OT CG       0.98E-01    1.2     0.00020539       -11.3804229966 -1.19E-06
+     8 OT CG       0.98E-01    1.1     0.00020539       -11.3804229966 -1.19E-06
      - OT LS       0.13E+00    0.7                      -11.3804232381
      9 OT CG       0.13E+00    1.2     0.00005215       -11.3804232575 -2.61E-07
-     - OT LS       0.12E+00    0.8                      -11.3804232727
+     - OT LS       0.12E+00    0.7                      -11.3804232727
     10 OT CG       0.12E+00    1.2     0.00002391       -11.3804232728 -1.54E-08
-     - OT LS       0.10E+00    0.8                      -11.3804232754
+     - OT LS       0.10E+00    0.7                      -11.3804232754
     11 OT CG       0.10E+00    1.2     0.00000735       -11.3804232755 -2.69E-09
-     - OT LS       0.13E+00    0.8                      -11.3804232758
-    12 OT CG       0.13E+00    1.2     0.00000271       -11.3804232758 -3.18E-10
-     - OT LS       0.12E+00    0.6                      -11.3804232759
-    13 OT CG       0.12E+00    0.8     0.00000088       -11.3804232759 -3.96E-11
-     - OT LS       0.11E+00    0.5                      -11.3804232759
-    14 OT CG       0.11E+00    0.9     0.00000040       -11.3804232759 -3.80E-12
-     - OT LS       0.13E+00    0.6                      -11.3804232759
-    15 OT CG       0.13E+00    0.9     0.00000010       -11.3804232759 -9.22E-13
-     - OT LS       0.11E+00    0.6                      -11.3804232759
+     - OT LS       0.13E+00    0.7                      -11.3804232758
+    12 OT CG       0.13E+00    1.1     0.00000271       -11.3804232758 -3.18E-10
+     - OT LS       0.12E+00    0.7                      -11.3804232759
+    13 OT CG       0.12E+00    1.2     0.00000088       -11.3804232759 -3.96E-11
+     - OT LS       0.11E+00    0.7                      -11.3804232759
+    14 OT CG       0.11E+00    1.2     0.00000040       -11.3804232759 -3.80E-12
+     - OT LS       0.13E+00    0.7                      -11.3804232759
+    15 OT CG       0.13E+00    1.2     0.00000010       -11.3804232759 -9.22E-13
+     - OT LS       0.11E+00    0.7                      -11.3804232759
     16 OT CG       0.11E+00    1.1     0.00000004       -11.3804232759 -5.15E-14
      - OT LS       0.15E+00    0.7                      -11.3804232759
     17 OT CG       0.15E+00    1.1     0.00000003       -11.3804232759 -1.24E-14
      - OT LS       0.12E+00    0.7                      -11.3804232759
     18 OT CG       0.12E+00    1.2     0.00000003       -11.3804232759 -5.33E-15
-     - OT LS       0.74E-01    0.7                      -11.3804232759
+     - OT LS       0.74E-01    0.8                      -11.3804232759
     19 OT CG       0.74E-01    1.2     0.00000001       -11.3804232759 -8.88E-15
      - OT LS       0.30E+00    0.7                      -11.3804232759
-    20 OT CG       0.30E+00    1.2     0.00000001       -11.3804232759  8.88E-15
+    20 OT CG       0.30E+00    1.1     0.00000001       -11.3804232759  8.88E-15
      - OT LS       0.59E+00    0.7                      -11.3804232759
     21 OT CG       0.59E+00    1.2     0.00000007       -11.3804232759  2.49E-14
      - OT LS       0.81E-01    0.7                      -11.3804232759
     22 OT CG       0.81E-01    1.2     0.00000002       -11.3804232759 -1.95E-14
      - OT LS       0.16E+00    0.7                      -11.3804232759
-    23 OT CG       0.16E+00    1.2     9.7705E-09       -11.3804232759  5.33E-15
+    23 OT CG       0.16E+00    1.1     9.7705E-09       -11.3804232759  5.33E-15
 
   *** SCF run converged in    23 steps ***
 
@@ -352,13 +352,13 @@
  MD| Conserved quantity [hartree]                            -0.113804232759E+02
  MD| ---------------------------------------------------------------------------
  MD|                                          Instantaneous             Averages
- MD| CPU time per MD step [s]                     50.971783            50.971783
+ MD| CPU time per MD step [s]                     50.498594            50.498594
  MD| Energy drift per atom [K]          -0.188845913356E-07   0.000000000000E+00
  MD| Potential energy [hartree]         -0.113804232922E+02  -0.113804232922E+02
  MD| Kinetic energy [hartree]            0.163019246656E-07   0.163019246656E-07
  MD| Temperature [K]                               0.003432             0.003432
  MD| ***************************************************************************
- MD| Estimated peak process memory after this step [MiB]                     491
+ MD| Estimated peak process memory after this step [MiB]                     492
 
  -------------------------------------------------------------------------------
  -                                                                             -
@@ -404,7 +404,7 @@
  marketing flops                     1.776094E+06
  -------------------------------------------------------------------------------
  # multiplications                            765
- max memory usage/rank              15.183237E+09
+ max memory usage/rank               4.254876E+09
  # max total images/rank                        1
  # max 3D layers                                1
  # MPI messages exchanged                    6120
@@ -460,52 +460,52 @@
  -------------------------------------------------------------------------------
  ROUTINE                          CALLS           SELF TIME          TOTAL TIME
                                           AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
- library                         125374     0.000     0.000     9.669    11.572
- 2d_local                           839     0.005     0.006     5.677     6.859
- 1d_local                        124203     0.064     0.065     3.974     4.699
- 2d_l_bw_o_108_108_27               319     3.141     3.801     3.141     3.801
- 2d_l_fw_o_108_108_27               277     2.389     2.890     2.389     2.890
- 1d_l_bw_o_108_2916                 319     1.551     1.928     1.551     1.928
- 1d_l_fw_o_108_2916                 277     1.276     1.614     1.276     1.614
- 1d_l_bw_o_216_9                  53424     0.460     0.480     0.460     0.480
- 1d_l_fw_o_216_9                  52416     0.428     0.448     0.428     0.448
- 1d_l_bw_o_108_18                  9072     0.083     0.087     0.083     0.087
- 2d_l_bw_o_64_64_16                  30     0.073     0.076     0.073     0.076
- 2d_l_fw_o_64_64_16                  51     0.052     0.070     0.052     0.070
- 1d_l_fw_o_108_18                  8424     0.061     0.063     0.061     0.063
- 1d_l_fw_o_64_1025                   51     0.011     0.043     0.011     0.043
- register_2d_local                    8     0.000     0.000     0.014     0.014
- 2d_l_fw_o_36_36_9                   51     0.007     0.008     0.007     0.008
+ library                         125374     0.000     0.000     9.916    10.206
+ 2d_local                           839     0.005     0.006     5.785     5.927
+ 1d_local                        124203     0.064     0.066     4.113     4.265
+ 2d_l_bw_o_108_108_27               319     3.247     3.344     3.247     3.344
+ 2d_l_fw_o_108_108_27               277     2.405     2.468     2.405     2.468
+ 1d_l_bw_o_108_2916                 319     1.645     1.724     1.645     1.724
+ 1d_l_fw_o_108_2916                 277     1.321     1.387     1.321     1.387
+ 1d_l_bw_o_216_9                  53424     0.454     0.469     0.454     0.469
+ 1d_l_fw_o_216_9                  52416     0.425     0.439     0.425     0.439
+ 1d_l_bw_o_108_18                  9072     0.089     0.095     0.089     0.095
+ 2d_l_bw_o_64_64_16                  30     0.064     0.067     0.064     0.067
+ 1d_l_fw_o_108_18                  8424     0.063     0.064     0.063     0.064
+ 2d_l_fw_o_64_64_16                  51     0.047     0.048     0.047     0.048
+ 1d_l_fw_o_64_1025                   51     0.009     0.036     0.009     0.036
+ register_2d_local                    8     0.000     0.000     0.014     0.015
+ 2d_l_fw_o_36_36_9                   51     0.008     0.008     0.008     0.008
  2d_l_bw_o_36_36_9                   30     0.006     0.007     0.006     0.007
- 1d_l_bw_o_64_1025                   30     0.002     0.007     0.002     0.007
+ 1d_l_bw_o_64_1025                   30     0.001     0.005     0.001     0.005
  register_1d_local                  324     0.001     0.001     0.004     0.004
+ register_2d_l_fw_o_108_108_27        1     0.003     0.004     0.003     0.004
  1d_l_fw_o_36_327                    51     0.001     0.003     0.001     0.003
- register_2d_l_fw_o_108_108_27        1     0.003     0.003     0.003     0.003
- register_2d_l_fw_o_24_24_6           1     0.003     0.003     0.003     0.003
- register_2d_l_bw_o_24_24_6           1     0.002     0.003     0.002     0.003
- register_2d_l_fw_o_36_36_9           1     0.002     0.002     0.002     0.002
  register_2d_l_bw_o_108_108_27        1     0.002     0.002     0.002     0.002
+ register_2d_l_fw_o_24_24_6           1     0.002     0.002     0.002     0.002
+ register_2d_l_bw_o_24_24_6           1     0.002     0.002     0.002     0.002
+ register_2d_l_fw_o_36_36_9           1     0.002     0.002     0.002     0.002
  1d_l_bw_o_36_327                    30     0.000     0.002     0.000     0.002
- 2d_l_fw_o_24_24_6                   51     0.001     0.002     0.001     0.002
  register_1d_l_bw_o_216_9           106     0.001     0.002     0.001     0.002
- register_2d_l_bw_o_36_36_9           1     0.002     0.002     0.002     0.002
+ 2d_l_fw_o_24_24_6                   51     0.002     0.002     0.002     0.002
+ register_2d_l_bw_o_36_36_9           1     0.001     0.002     0.001     0.002
  2d_l_bw_o_24_24_6                   30     0.001     0.001     0.001     0.001
- register_2d_l_fw_o_64_64_16          1     0.001     0.001     0.001     0.001
  1d_l_fw_o_24_145                    51     0.000     0.001     0.000     0.001
+ register_2d_l_fw_o_64_64_16          1     0.000     0.000     0.000     0.000
  1d_l_bw_o_24_145                    30     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_216_9           104     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_108_18           53     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_108_18           52     0.000     0.000     0.000     0.000
- register_1d_l_fw_o_24_145            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_108_18           53     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_108_2916          1     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_108_2916          1     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_36_327            1     0.000     0.000     0.000     0.000
  register_1d_l_bw_o_36_327            1     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_108_2916          1     0.000     0.000     0.000     0.000
  register_1d_l_bw_o_24_145            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_24_145            1     0.000     0.000     0.000     0.000
  register_2d_l_bw_o_64_64_16          1     0.000     0.000     0.000     0.000
  1d_l_bw_o_216_1                     28     0.000     0.000     0.000     0.000
- register_1d_l_fw_o_64_1025           1     0.000     0.000     0.000     0.000
  register_1d_l_bw_o_216_1             1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_64_1025           1     0.000     0.000     0.000     0.000
  register_1d_l_bw_o_64_1025           1     0.000     0.000     0.000     0.000
  -------------------------------------------------------------------------------
 
@@ -518,7 +518,7 @@
  Host                                                  7          22          22
  -------------------------------------------------------------------------------
 
- MEMORY| Estimated peak process memory [MiB]                                 491
+ MEMORY| Estimated peak process memory [MiB]                                 492
 
  -------------------------------------------------------------------------------
  -                                                                             -
@@ -667,64 +667,63 @@
  -------------------------------------------------------------------------------
  SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
                                 MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
- CP2K                                 1  1.0    0.010    0.016   51.242   51.242
- qs_mol_dyn_low                       1  2.0    0.006    0.008   50.984   51.001
- qs_energies                          5  4.4    0.001    0.001   43.972   43.974
- scf_env_do_scf                       1  4.0    0.000    0.000   42.626   42.626
- rebuild_ks_matrix                   52  6.8    0.000    0.000   42.221   42.223
- qs_ks_build_kohn_sham_matrix        52  7.8    0.022    0.025   42.221   42.222
- scf_env_do_scf_inner_loop           45  5.0    0.004    0.009   41.037   41.046
- qs_ks_update_qs_env                 49  5.9    0.001    0.001   38.186   38.189
- fft_wrap_pw1pw2                    839 10.5    0.020    0.022   29.645   30.424
- fft_wrap_pw1pw2_150                596 11.7    1.159    1.606   28.457   29.646
- fft3d_ps                           839 12.5   11.472   14.479   24.758   26.712
- qs_vxc_create                       52  8.8    0.002    0.002   20.134   20.347
- mp_alltoall_z22v                   839 14.5    9.892   16.411    9.892   16.411
- xc_vxc_pw_create                    30  9.6    0.146    0.214   15.001   15.214
- xc_rho_set_and_dset_create          52 10.8    1.327    1.864   12.259   12.845
- pw_poisson_solve                    52  8.8    0.366    0.507   10.902   10.903
- x_to_yz                            409 13.9    2.029    3.180    7.034    9.392
- yz_to_x                            430 13.0    1.331    2.112    6.218    8.778
- qs_rho_update_rho_low               51  6.0    0.002    0.002    7.800    7.805
- calculate_rho_elec                  51  7.0    0.063    0.064    7.787    7.792
- xc_pw_divergence                    30 10.6    0.566    0.817    7.102    7.511
- density_rs2pw                       51  8.0    0.003    0.004    6.992    7.273
- xc_exc_calc                         22 10.0    0.028    0.029    5.131    5.132
- velocity_verlet                      1  3.0    0.001    0.002    4.812    4.817
- prepare_gapw_den                    52  8.8    0.001    0.001    4.082    4.297
- put_rho0_on_grid                    52  9.8    0.067    0.069    4.055    4.271
- qs_forces                            4  3.8    0.001    0.001    4.056    4.056
- qs_ks_update_qs_env_forces           4  4.8    0.000    0.000    4.044    4.044
- ps_wavelet_solve                    52  9.8    2.461    2.825    3.681    3.713
- mp_sum_d                          1551  8.0    1.958    3.612    1.958    3.612
- sum_up_and_integrate                30  8.6    0.001    0.001    3.002    3.010
- integrate_v_rspace                  30  9.6    0.001    0.002    2.939    2.973
- potential_pw2rs                     30 10.6    0.003    0.004    2.848    2.887
- xc_functional_eval                 156 11.3    0.001    0.002    2.213    2.809
- pbe_lda_eval                       156 12.3    2.211    2.808    2.211    2.808
- transfer_rs2pw                     258  9.3    0.005    0.006    2.650    2.796
- transfer_rs2pw_150                 105 10.8    1.185    1.587    2.300    2.435
- transfer_pw2rs                     176 11.0    0.003    0.003    2.224    2.279
- pw_scatter_p                       409 12.9    1.356    1.956    1.356    1.956
- transfer_pw2rs_150                  86 11.4    0.996    1.378    1.859    1.922
- mp_sendrecv_dv                     774 11.3    1.339    1.822    1.339    1.822
- propagation_step                     3  4.0    0.000    0.000    1.726    1.726
- pw_gather_p                        430 12.0    1.187    1.618    1.187    1.618
- init_scf_loop                        1  5.0    0.000    0.000    1.574    1.579
- integrate_vhg0_rspace               52  8.8    0.007    0.011    1.395    1.464
- mp_waitall_1                     25008 14.8    1.081    1.457    1.081    1.457
- fft_wrap_pw1pw2_50                  81 11.0    0.032    0.045    0.977    1.387
- cp2k_distribution_to_z_slices       52  9.8    0.386    0.521    1.008    1.276
- mp_alltoall_z34                     53 10.8    0.777    1.058    0.777    1.058
+ CP2K                                 1  1.0    0.009    0.014   50.718   50.718
+ qs_mol_dyn_low                       1  2.0    0.005    0.005   50.517   50.558
+ qs_energies                          5  4.4    0.001    0.001   44.360   44.360
+ scf_env_do_scf                       1  4.0    0.000    0.000   43.073   43.073
+ rebuild_ks_matrix                   52  6.8    0.000    0.000   41.869   41.869
+ qs_ks_build_kohn_sham_matrix        52  7.8    0.021    0.022   41.868   41.869
+ scf_env_do_scf_inner_loop           45  5.0    0.004    0.008   41.765   41.773
+ qs_ks_update_qs_env                 49  5.9    0.001    0.001   38.630   38.632
+ fft_wrap_pw1pw2                    839 10.5    0.019    0.021   29.336   29.828
+ fft_wrap_pw1pw2_150                596 11.7    1.180    1.255   28.196   28.808
+ fft3d_ps                           839 12.5   11.789   12.282   24.339   24.984
+ qs_vxc_create                       52  8.8    0.002    0.002   19.945   19.951
+ xc_vxc_pw_create                    30  9.6    0.148    0.167   14.736   14.742
+ xc_rho_set_and_dset_create          52 10.8    1.396    1.527   12.191   12.721
+ pw_poisson_solve                    52  8.8    0.390    0.394   10.504   10.504
+ mp_alltoall_z22v                   839 14.5    9.051   10.428    9.051   10.428
+ qs_rho_update_rho_low               51  6.0    0.001    0.002    7.669    7.672
+ calculate_rho_elec                  51  7.0    0.062    0.063    7.656    7.659
+ xc_pw_divergence                    30 10.6    0.577    0.625    6.954    7.390
+ x_to_yz                            409 13.9    2.091    2.327    6.622    7.080
+ density_rs2pw                       51  8.0    0.003    0.003    6.931    7.004
+ yz_to_x                            430 13.0    1.374    1.513    5.894    6.529
+ xc_exc_calc                         22 10.0    0.028    0.028    5.208    5.208
+ prepare_gapw_den                    52  8.8    0.001    0.001    4.102    4.161
+ put_rho0_on_grid                    52  9.8    0.066    0.068    4.073    4.132
+ velocity_verlet                      1  3.0    0.001    0.001    3.926    3.944
+ ps_wavelet_solve                    52  9.8    2.447    2.514    3.633    3.654
+ sum_up_and_integrate                30  8.6    0.001    0.001    3.307    3.312
+ qs_forces                            4  3.8    0.001    0.001    3.258    3.258
+ qs_ks_update_qs_env_forces           4  4.8    0.000    0.000    3.248    3.248
+ integrate_v_rspace                  30  9.6    0.001    0.001    3.240    3.246
+ potential_pw2rs                     30 10.6    0.003    0.003    3.149    3.153
+ xc_functional_eval                 156 11.3    0.001    0.002    2.186    2.771
+ pbe_lda_eval                       156 12.3    2.184    2.769    2.184    2.769
+ transfer_rs2pw                     258  9.3    0.005    0.005    2.610    2.669
+ transfer_pw2rs                     176 11.0    0.003    0.003    2.492    2.524
+ transfer_rs2pw_150                 105 10.8    1.188    1.285    2.245    2.307
+ mp_sum_d                          1551  8.0    1.761    2.234    1.761    2.234
+ transfer_pw2rs_150                  86 11.4    1.002    1.111    2.047    2.087
+ propagation_step                     3  4.0    0.000    0.000    1.600    1.600
+ pw_scatter_p                       409 12.9    1.400    1.540    1.400    1.540
+ mp_sendrecv_dv                     774 11.3    1.294    1.430    1.294    1.430
+ integrate_vhg0_rspace               52  8.8    0.007    0.011    1.402    1.421
+ pw_gather_p                        430 12.0    1.205    1.333    1.205    1.333
+ init_scf_loop                        1  5.0    0.000    0.000    1.296    1.299
+ mp_waitall_1                     25008 14.8    1.162    1.216    1.162    1.216
+ fft_wrap_pw1pw2_50                  81 11.0    0.033    0.036    0.935    1.046
+ cp2k_distribution_to_z_slices       52  9.8    0.397    0.441    0.961    1.025
  -------------------------------------------------------------------------------
 
  The number of warnings for this run is : 0
  
  -------------------------------------------------------------------------------
-  **** **** ******  **  PROGRAM ENDED AT                 2026-12-02 09:32:45.932
- ***** ** ***  *** **   PROGRAM RAN ON                                 n2lcn0158
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-02 10:13:17.881
+ ***** ** ***  *** **   PROGRAM RAN ON                                 n2lcn0109
  **    ****   ******    PROGRAM RAN BY                                  eprop2d1
- ***** **    ** ** **   PROGRAM PROCESS ID                                111211
+ ***** **    ** ** **   PROGRAM PROCESS ID                                 10730
   **** **  *******  **  PROGRAM STOPPED IN /scratch/hpc-prf-metdyn/eprop2d1_Jan/
                                            54_Claude/cp2k_scf_closed_shell/0101_
-                                           gapw_double_build/H2S/emd_fix
+                                           gapw_v2/H2S/emd_fix

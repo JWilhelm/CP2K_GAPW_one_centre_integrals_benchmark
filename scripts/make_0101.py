@@ -160,7 +160,7 @@ def main():
         runs += [f"field_{ax}{sg}" for ax in "xyz" for sg in "pm"]
         for run in runs:
             write_input(os.path.join(out, name, run), name, geo, ae, periodic, run, force_paw=name.endswith("_paw"))
-            build = "g1" if run.endswith("_fix") else "g0"
+            build = "g2" if run.endswith("_fix") else "g0"
             lines.append(f"{build} {name}/{run}")
     open(os.path.join(out, "list.txt"), "w").write("\n".join(lines) + "\n")
     print(len(cases), "cases,", len(lines), "runs ->", out)

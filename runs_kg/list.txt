@@ -1,0 +1,10 @@
+g0 H2_KG-1-gapw_xc-stress_g0
+g2 H2_KG-1-gapw_xc-stress_g2
+g0 H2_H2O-kglri-gapw-stress_g0
+g2 H2_H2O-kglri-gapw-stress_g2
+g0 H2_H2O-kglri-gapw_xc-stress_g0
+g2 H2_H2O-kglri-gapw_xc-stress_g2
+g0 H2_KG-1-gpw-stress_g0
+g2 H2_KG-1-gpw-stress_g2
+g0 H2_H2O-kglri-gpw-stress_g0
+g2 H2_H2O-kglri-gpw-stress_g2
