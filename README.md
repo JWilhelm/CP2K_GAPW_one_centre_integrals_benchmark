@@ -2,7 +2,7 @@
 
 Benchmark calculations for a bug in the GAPW (Gaussian and augmented plane waves) method of CP2K and for its fix.
 
-CP2K pull request: https://github.com/cp2k/cp2k/pulls (link follows)
+CP2K pull request: https://github.com/cp2k/cp2k/pull/6743
 
 ## The bug and the fix
 
